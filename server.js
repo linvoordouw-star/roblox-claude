@@ -2,7 +2,7 @@ const express = require("express");
 const app = express();
 app.use(express.json());
 
-const ANTHROPIC_API_KEY = "YOUR_API_KEY_HERE"; // Replace with your key from console.anthropic.com
+const ANTHROPIC_API_KEY = process.env.ANTHROPIC_API_KEY;
 
 app.post("/ask", async (req, res) => {
   const userMessage = req.body.message;
